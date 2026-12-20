@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Member Portal & Dashboard - SadaHaq Shaadi</title>
+    <link rel="stylesheet" href="css/custom-style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand-container">
+            <a href="index.html" class="brand-logo">Shaadi.sadahaq.org</a>
+            <span class="brand-tagline">| Citizen Member Portal</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="profile-search.html" class="nav-link">Search</a>
+            <a href="dashboard.html" class="nav-link active">Member Portal</a>
+        </nav>
+    </header>
+
+    <main class="container">
+        <div style="display: grid; grid-template-columns: 280px 1fr; gap: 24px;">
+            <div style="background: var(--surface-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 20px; height: fit-content;">
+                <div style="text-align: center; border-bottom: 1px solid var(--border-warm); padding-bottom: 16px; margin-bottom: 16px;">
+                    <div class="avatar-circle" style="margin: 0 auto 10px; width: 72px; height: 72px; font-size: 26px;">S</div>
+                    <h3 style="font-size: 16px; color: var(--brown-text);">SadaHaq Citizen</h3>
+                    <span class="badge badge-verified" style="margin-top: 6px;">&#10004; Verified Member</span>
+                </div>
+                <div style="display: flex; flex-direction: column; gap: 8px;">
+                    <a href="dashboard.html" class="btn btn-gold" style="width: 100%; justify-content: flex-start;">Daily Recommendations</a>
+                    <a href="profile-search.html" class="btn btn-outline" style="width: 100%; justify-content: flex-start;">Search by District</a>
+                    <a href="register.html" class="btn btn-outline" style="width: 100%; justify-content: flex-start;">Edit Profile</a>
+                </div>
+            </div>
+
+            <div>
+                <div style="background: var(--surface-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 24px; margin-bottom: 24px;">
+                    <h2 style="font-size: 20px; color: var(--terracotta); margin-bottom: 12px;">Recent Connect Requests & Activity</h2>
+                    <div id="interestsList" style="font-size: 14px; color: var(--brown-muted);">Loading activity...</div>
+                </div>
+
+                <div style="background: var(--surface-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 24px;">
+                    <h2 style="font-size: 20px; color: var(--brown-text); margin-bottom: 12px;">Top Curated Matches For You</h2>
+                    <div class="cards-grid" id="candidatesGrid"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        try {
+            const res = await fetch('/api/interests');
+            const data = await res.json();
+            const list = document.getElementById('interestsList');
+            if (data.interests && data.interests.length > 0) {
+                list.innerHTML = data.interests.map(i => `
+                    <div style="padding: 10px; border-bottom: 1px dashed var(--border-warm); display: flex; justify-content: space-between; align-items: center;">
+                        <div>
+                            <strong>${i.sender_name}</strong> &rarr; Profile SH-${String(i.to_profile_id).padStart(5, '0')} (${i.candidate_name || 'Candidate'})
+                            <div style="font-size: 12px; color: var(--brown-muted);">${i.message}</div>
+                        </div>
+                        <span class="badge" style="background: var(--card-cream); font-size: 11px;">${i.status}</span>
+                    </div>
+                `).join('');
+            } else {
+                list.innerText = 'No outgoing connect requests yet. Browse profiles below and click Connect!';
+            }
+        } catch(e) {}
+    });
+    </script>
+</body>
+</html>

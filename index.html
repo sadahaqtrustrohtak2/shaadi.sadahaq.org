@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="SadaHaq Shaadi - Verified Citizen Matrimonial Platform for Haryana & NCR">
+    <title>SadaHaq Shaadi - Trusted Matrimony Platform</title>
+    <link rel="stylesheet" href="css/custom-style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand-container">
+            <span class="brand-logo">Shaadi.sadahaq.org</span>
+            <span class="brand-tagline">| Verified Haryana & NCR Matrimony</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link active">Home</a>
+            <a href="profile-search.html" class="nav-link">Search Profiles</a>
+            <a href="register.html" class="nav-link">Register Free</a>
+            <a href="dashboard.html" class="nav-link">Member Portal</a>
+            <button onclick="openModal('registerModal')" class="btn btn-primary">Join Now</button>
+        </nav>
+    </header>
+
+    <main class="container">
+        <section class="hero">
+            <div class="hero-content">
+                <h1>Find Your Perfect Match on <span>SadaHaq Shaadi</span></h1>
+                <p>Over 10,000+ verified matrimonial profiles across Rohtak, Gurugram, Faridabad, Panipat, Hisar, and all Haryana districts. 100% genuine citizen matchmaking with family verification.</p>
+                
+                <div class="hero-badges">
+                    <span class="badge badge-verified">&#10004; Parivar Pehchan Patra & Aadhaar Verified</span>
+                    <span class="badge">&#128274; 100% Privacy Control</span>
+                    <span class="badge">&#128141; Zero Commercial Brokers</span>
+                </div>
+            </div>
+
+            <div class="search-widget">
+                <h3>Quick Match Finder</h3>
+                <form id="quickSearchForm">
+                    <div class="form-group">
+                        <label class="form-label">Looking for</label>
+                        <select id="searchGender" class="form-select">
+                            <option value="Female">Bride (Female)</option>
+                            <option value="Male">Groom (Male)</option>
+                            <option value="all">All Genders</option>
+                        </select>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label class="form-label">Religion</label>
+                            <select id="searchReligion" class="form-select">
+                                <option value="all">All Religions</option>
+                                <option value="Hindu">Hindu</option>
+                                <option value="Sikh">Sikh</option>
+                                <option value="Jain">Jain</option>
+                                <option value="Muslim">Muslim</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label class="form-label">District / City</label>
+                            <select id="searchCity" class="form-select">
+                                <option value="all">All Districts</option>
+                                <option value="Rohtak">Rohtak</option>
+                                <option value="Gurugram">Gurugram</option>
+                                <option value="Faridabad">Faridabad</option>
+                                <option value="Panipat">Panipat</option>
+                                <option value="Karnal">Karnal</option>
+                                <option value="Hisar">Hisar</option>
+                                <option value="Sonipat">Sonipat</option>
+                                <option value="Ambala">Ambala</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="btn btn-gold" style="width: 100%; margin-top: 8px;">Search Verified Profiles &#10132;</button>
+                </form>
+            </div>
+        </section>
+
+        <section>
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px;">
+                <h2 style="font-size: 22px; color: var(--brown-text);">Featured Matches in Haryana & NCR</h2>
+                <span id="resultsCount" style="font-size: 14px; font-weight: 700; color: var(--green-dark);">Loading profiles...</span>
+            </div>
+
+            <div class="cards-grid" id="candidatesGrid">
+                <!-- Injected via main.js -->
+            </div>
+        </section>
+    </main>
+
+    <!-- Registration Modal -->
+    <div class="modal-overlay" id="registerModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3 style="color: var(--terracotta);">Create Matrimonial Profile</h3>
+                <button class="modal-close" onclick="closeModal('registerModal')">&times;</button>
+            </div>
+            <form id="modalRegisterForm" onsubmit="handleModalRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">Candidate Full Name</label>
+                    <input type="text" id="regName" class="form-control" placeholder="Enter citizen name" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select id="regGender" class="form-select" required>
+                            <option value="Female">Female (Bride)</option>
+                            <option value="Male">Male (Groom)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Age</label>
+                        <input type="number" id="regAge" class="form-control" min="18" max="70" value="26" required>
+                    </div>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Religion</label>
+                        <input type="text" id="regReligion" class="form-control" value="Hindu" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Caste / Gotra</label>
+                        <input type="text" id="regCaste" class="form-control" placeholder="e.g. Jat, Brahmin, Bania, Saini">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">District / City</label>
+                    <input type="text" id="regCity" class="form-control" value="Rohtak" required>
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Education</label>
+                        <input type="text" id="regEdu" class="form-control" placeholder="e.g. B.Tech, MBA, MBBS" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Occupation</label>
+                        <input type="text" id="regOcc" class="form-control" placeholder="e.g. Software Engineer, Govt Service" required>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Mobile Number (Indian 10-Digits)</label>
+                    <input type="tel" id="regMobile" class="form-control" pattern="[6-9][0-9]{9}" placeholder="e.g. 9812345678" required>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width: 100%; margin-top: 10px;">Complete Free Registration</button>
+            </form>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-links">
+            <a href="index.html">Home</a>
+            <a href="profile-search.html">Search Profiles</a>
+            <a href="register.html">Register</a>
+            <a href="dashboard.html">Member Dashboard</a>
+        </div>
+        <p>&copy; 2026 SadaHaq Platform (shaadi.sadahaq.org). All rights reserved.</p>
+        <p style="margin-top: 4px; font-size: 12px;">Operated by SadaHaq Trust for public community matrimony services in Haryana.</p>
+    </footer>
+
+    <script src="js/main.js"></script>
+    <script>
+    async function handleModalRegister(e) {
+        e.preventDefault();
+        const payload = {
+            full_name: document.getElementById('regName').value,
+            gender: document.getElementById('regGender').value,
+            age: parseInt(document.getElementById('regAge').value),
+            height_cm: 168,
+            religion: document.getElementById('regReligion').value,
+            caste: document.getElementById('regCaste').value,
+            city: document.getElementById('regCity').value,
+            state: 'Haryana',
+            education: document.getElementById('regEdu').value,
+            occupation: document.getElementById('regOcc').value,
+            annual_income_lakhs: 8.5,
+            mobile_number: document.getElementById('regMobile').value
+        };
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const out = await res.json();
+            if (out.success) {
+                closeModal('registerModal');
+                showNotification('Profile registered successfully! ID: SH-' + String(out.profile_id).padStart(5, '0'));
+                searchProfiles({});
+            } else {
+                alert('Registration notice: ' + out.message);
+            }
+        } catch(err) {
+            alert('Server error during registration');
+        }
+    }
+    </script>
+</body>
+</html>

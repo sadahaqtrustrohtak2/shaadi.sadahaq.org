@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Free Matrimony Registration - SadaHaq Shaadi</title>
+    <link rel="stylesheet" href="css/custom-style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand-container">
+            <a href="index.html" class="brand-logo">Shaadi.sadahaq.org</a>
+            <span class="brand-tagline">| Citizen Registration</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="profile-search.html" class="nav-link">Search</a>
+            <a href="register.html" class="nav-link active">Register</a>
+            <a href="dashboard.html" class="nav-link">Member Portal</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 680px;">
+        <div style="background: var(--surface-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 32px; box-shadow: var(--shadow-soft);">
+            <h2 style="font-size: 22px; color: var(--terracotta); margin-bottom: 8px;">Register Your Matrimony Profile</h2>
+            <p style="color: var(--brown-muted); font-size: 14px; margin-bottom: 24px;">Join thousands of Haryana families finding verified matrimonial connections. Zero broker fees.</p>
+
+            <form id="regPageForm" onsubmit="handlePageRegister(event)">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="pName" class="form-control" required placeholder="Full legal name">
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Gender</label>
+                        <select id="pGender" class="form-select" required>
+                            <option value="Female">Female (Bride)</option>
+                            <option value="Male">Male (Groom)</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Date of Birth / Age</label>
+                        <input type="number" id="pAge" class="form-control" value="25" min="18" max="70" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Religion</label>
+                        <select id="pReligion" class="form-select" required>
+                            <option value="Hindu">Hindu</option>
+                            <option value="Sikh">Sikh</option>
+                            <option value="Jain">Jain</option>
+                            <option value="Muslim">Muslim</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Caste / Gotra</label>
+                        <input type="text" id="pCaste" class="form-control" placeholder="e.g. Malik, Sharma, Dahiya">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">District / City</label>
+                        <input type="text" id="pCity" class="form-control" value="Rohtak" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">State</label>
+                        <input type="text" id="pState" class="form-control" value="Haryana" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Highest Education</label>
+                        <input type="text" id="pEdu" class="form-control" placeholder="e.g. B.Tech / MBA / Post Graduate" required>
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Profession / Occupation</label>
+                        <input type="text" id="pOcc" class="form-control" placeholder="e.g. Assistant Professor, Banking Officer" required>
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label">Annual Income (Lakhs INR)</label>
+                        <input type="number" step="0.5" id="pIncome" class="form-control" value="12.0">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label">Indian Mobile Number</label>
+                        <input type="tel" id="pMobile" class="form-control" pattern="[6-9][0-9]{9}" placeholder="10 Digit Mobile" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label class="form-label">Brief Bio / Family Background</label>
+                    <textarea id="pBio" class="form-control" rows="3" placeholder="Tell potential matches about your family background and expectations..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%; padding: 12px; font-size: 15px; margin-top: 10px;">Submit Profile for Instant Verification</button>
+            </form>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+    async function handlePageRegister(e) {
+        e.preventDefault();
+        const payload = {
+            full_name: document.getElementById('pName').value,
+            gender: document.getElementById('pGender').value,
+            age: parseInt(document.getElementById('pAge').value),
+            height_cm: 168,
+            religion: document.getElementById('pReligion').value,
+            caste: document.getElementById('pCaste').value,
+            city: document.getElementById('pCity').value,
+            state: document.getElementById('pState').value,
+            education: document.getElementById('pEdu').value,
+            occupation: document.getElementById('pOcc').value,
+            annual_income_lakhs: parseFloat(document.getElementById('pIncome').value) || 0,
+            mobile_number: document.getElementById('pMobile').value,
+            bio: document.getElementById('pBio').value
+        };
+
+        try {
+            const res = await fetch('/api/auth/register', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const out = await res.json();
+            if (out.success) {
+                alert('Registration Successful! Your Candidate Profile ID is SH-' + String(out.profile_id).padStart(5, '0'));
+                window.location.href = 'profile-detail.html?id=' + out.profile_id;
+            } else {
+                alert('Notice: ' + out.message);
+            }
+        } catch(e) {
+            alert('Failed to connect to API server.');
+        }
+    }
+    </script>
+</body>
+</html>

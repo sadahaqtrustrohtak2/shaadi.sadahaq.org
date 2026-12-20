@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Candidate Profile Details - SadaHaq Shaadi</title>
+    <link rel="stylesheet" href="css/custom-style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="brand-container">
+            <a href="index.html" class="brand-logo">Shaadi.sadahaq.org</a>
+            <span class="brand-tagline">| Verified Candidate Profile</span>
+        </div>
+        <nav class="nav-links">
+            <a href="index.html" class="nav-link">Home</a>
+            <a href="profile-search.html" class="nav-link">Search Profiles</a>
+            <a href="dashboard.html" class="nav-link">Member Portal</a>
+        </nav>
+    </header>
+
+    <main class="container" style="max-width: 900px;">
+        <div style="margin-bottom: 16px;">
+            <a href="profile-search.html" class="btn btn-outline" style="padding: 6px 14px; font-size: 13px;">&larr; Back to Search Results</a>
+        </div>
+
+        <div id="profileContainer" style="background: var(--surface-cream); border: 2px solid var(--gold); border-radius: 12px; padding: 32px; box-shadow: var(--shadow-soft);">
+            <div style="text-align: center; padding: 40px; color: var(--brown-muted);">Loading candidate dossier...</div>
+        </div>
+    </main>
+
+    <script src="js/main.js"></script>
+    <script>
+    document.addEventListener('DOMContentLoaded', async () => {
+        const urlParams = new URLSearchParams(window.location.search);
+        const id = urlParams.get('id');
+        const container = document.getElementById('profileContainer');
+
+        if (!id) {
+            container.innerHTML = '<p style="color: var(--terracotta);">No profile ID specified.</p>';
+            return;
+        }
+
+        try {
+            const res = await fetch('/api/profiles/' + id);
+            if (!res.ok) throw new Error('Profile not found');
+            const data = await res.json();
+            const p = data.profile;
+
+            container.innerHTML = `
+                <div style="display: flex; gap: 24px; align-items: center; border-bottom: 2px solid var(--card-cream); padding-bottom: 24px; margin-bottom: 24px;">
+                    <div class="avatar-circle" style="width: 88px; height: 88px; font-size: 32px;">${p.full_name.charAt(0)}</div>
+                    <div>
+                        <h2 style="font-size: 26px; color: var(--brown-text);">${p.full_name}</h2>
+                        <div style="margin-top: 6px; display: flex; gap: 10px; align-items: center;">
+                            <span class="badge badge-verified">&#10004; Verified Citizen</span>
+                            <span style="font-size: 13px; color: var(--brown-muted);">ID: SH-${String(p.id).padStart(5, '0')}</span>
+                            <span style="font-size: 13px; color: var(--brown-muted);">| ${p.gender} | ${p.age} Yrs</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px;">
+                    <div>
+                        <h3 style="font-size: 16px; color: var(--terracotta); border-bottom: 1px solid var(--border-warm); padding-bottom: 6px; margin-bottom: 12px;">Personal & Physical Details</h3>
+                        <div class="meta-row"><span class="meta-label">Age:</span><span class="meta-value">${p.age} Years</span></div>
+                        <div class="meta-row"><span class="meta-label">Height:</span><span class="meta-value">${p.height_cm} cm</span></div>
+                        <div class="meta-row"><span class="meta-label">Mother Tongue:</span><span class="meta-value">${p.mother_tongue || 'Hindi / Haryanvi'}</span></div>
+                        <div class="meta-row"><span class="meta-label">Religion:</span><span class="meta-value">${p.religion}</span></div>
+                        <div class="meta-row"><span class="meta-label">Caste / Gotra:</span><span class="meta-value">${p.caste || 'General / Open'}</span></div>
+                        <div class="meta-row"><span class="meta-label">Manglik Status:</span><span class="meta-value">${p.manglik_status || 'Non-Manglik'}</span></div>
+                    </div>
+
+                    <div>
+                        <h3 style="font-size: 16px; color: var(--terracotta); border-bottom: 1px solid var(--border-warm); padding-bottom: 6px; margin-bottom: 12px;">Education & Career</h3>
+                        <div class="meta-row"><span class="meta-label">Education:</span><span class="meta-value">${p.education}</span></div>
+                        <div class="meta-row"><span class="meta-label">Occupation:</span><span class="meta-value">${p.occupation}</span></div>
+                        <div class="meta-row"><span class="meta-label">Employer:</span><span class="meta-value">${p.employer || 'Private Enterprise / Reputed Corp'}</span></div>
+                        <div class="meta-row"><span class="meta-label">Annual Income:</span><span class="meta-value">${formatINR(p.annual_income_lakhs)}</span></div>
+                        <div class="meta-row"><span class="meta-label">Location:</span><span class="meta-value">${p.city}, ${p.state}</span></div>
+                    </div>
+                </div>
+
+                <div style="margin-top: 24px; padding: 18px; background: var(--card-cream); border-radius: 8px;">
+                    <h3 style="font-size: 15px; color: var(--brown-text); margin-bottom: 8px;">About Candidate</h3>
+                    <p style="font-size: 14px; color: var(--brown-muted);">${p.bio || 'Warm, family-oriented professional with traditional values and modern outlook. Looking for a compatible and supportive life partner from an educated family.'}</p>
+                </div>
+
+                <div style="margin-top: 24px; display: flex; gap: 14px; justify-content: flex-end;">
+                    <button onclick="sendConnectRequest(${p.id}, '${p.full_name.replace(/'/g, "\\'")}')" class="btn btn-primary" style="padding: 10px 24px;">Send Connect Request &#10132;</button>
+                </div>
+            `;
+        } catch (e) {
+            container.innerHTML = '<p style="color: var(--terracotta);">Failed to load profile details: ' + e.message + '</p>';
+        }
+    });
+    </script>
+</body>
+</html>
